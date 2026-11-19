@@ -18,6 +18,6 @@ namespace FootwearApp
         private void OpenStyleWin(object? sender, RoutedEventArgs e) => new StyleWindow().Show();
         private void OpenAudienceWin(object? sender, RoutedEventArgs e) => new AudienceWindow().Show();
         private void OpenBrandWin(object? sender, RoutedEventArgs e) => new BrandWindow().Show();
-        private void OpenCatalogWin(object? sender, RoutedEventArgs e) => new FootwearCatalogWindow().Show();
+        private void OpenCatalogViewWin(object? sender, RoutedEventArgs e) => new FootwearCatalogWindow().Show();
     }
 }

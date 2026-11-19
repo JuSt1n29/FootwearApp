@@ -4,53 +4,59 @@ using FootwearApp.Tables;
 
 namespace FootwearApp.Repositories
 {
-    internal class BrandRep
+    internal class BrandRep : IRepository<BrandTable>
     {
-        DB db = DB.getInstance();
+        private readonly DB db = DB.getInstance();
 
-        public BrandTable GetbyID(int id)
+        private static string Esc(string? val) => (val ?? "").Replace("'", "''");
+        private static string NullableFk(int id) => id > 0 ? id.ToString() : "NULL";
+
+        public BrandTable? GetbyID(int id)
         {
-            foreach (BrandTable k in GetAll())
-                if (k.id == id) return k;
+            foreach (var b in GetAll())
+                if (b.id == id) return b;
             return null;
         }
 
         public IEnumerable<BrandTable> GetAll()
         {
-            List<BrandTable> list = new List<BrandTable>();
+            var list = new List<BrandTable>();
             try
             {
-                using (var reader = db.execSelect("SELECT id, name, id_country FROM brand"))
+                using var reader = db.execSelect("SELECT id, brand_name, country_name FROM brand_view;");
+                if (reader != null)
                 {
-                    if (reader != null)
-                        while (reader.Read())
-                            list.Add(new BrandTable(
-                                reader.GetInt32("id"),
-                                reader.GetString("name"),
-                                reader.GetInt32("id_country")
-                            ));
+                    while (reader.Read())
+                    {
+                        list.Add(new BrandTable
+                        {
+                            id = reader.IsDBNull(0) ? 0 : Convert.ToInt32(reader.GetValue(0)),
+                            nazva = reader.IsDBNull(1) ? "" : reader.GetValue(1).ToString() ?? "",
+                            country_name = reader.IsDBNull(2) ? "" : reader.GetValue(2).ToString() ?? ""
+                        });
+                    }
                 }
             }
-            catch (Exception e) { Console.WriteLine(e.Message); }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
             return list;
         }
 
         public bool Add(BrandTable entity)
         {
-            try { return db.execSql($"INSERT INTO brand (id, nazva, id_country) VALUES ({entity.id}, '{entity.nazva}', {entity.id_country})"); }
-            catch (Exception e) { Console.WriteLine(e.Message); return false; }
-        }
-
-        public bool Delete(BrandTable entity)
-        {
-            try { return db.execSql($"DELETE FROM brand WHERE id = {entity.id}"); }
-            catch (Exception e) { Console.WriteLine(e.Message); return false; }
+            return db.execSql($"INSERT INTO brand (id, name, id_country) VALUES ({entity.id}, '{Esc(entity.nazva)}', {NullableFk(entity.id_country)});");
         }
 
         public bool Update(BrandTable entity)
         {
-            try { return db.execSql($"UPDATE brand SET nazva = '{entity.nazva}' WHERE id = {entity.id}"); }
-            catch (Exception e) { Console.WriteLine(e.Message); return false; }
+            return db.execSql($"UPDATE brand SET name = '{Esc(entity.nazva)}', id_country = {NullableFk(entity.id_country)} WHERE id = {entity.id};");
+        }
+
+        public bool Delete(BrandTable entity)
+        {
+            return db.execSql($"DELETE FROM brand WHERE id = {entity.id};");
         }
     }
 }

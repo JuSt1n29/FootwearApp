@@ -13,6 +13,6 @@
         <Button Content="Style (Стилі)" Click="OpenStyleWin" HorizontalAlignment="Stretch"/>
         <Button Content="Audience (Аудиторія)" Click="OpenAudienceWin" HorizontalAlignment="Stretch"/>
         <Button Content="Brand (Бренди)" Click="OpenBrandWin" HorizontalAlignment="Stretch"/>
-        <Button Content="FootwearCatalog (Каталог взуття)" Click="OpenCatalogWin" HorizontalAlignment="Stretch" Background="LightBlue"/>
+        <Button Content="Перегляд каталогу (VIEW)" Click="OpenCatalogViewWin" HorizontalAlignment="Stretch" Background="#D4EDDA" FontWeight="Bold"/>
     </StackPanel>
 </Window>

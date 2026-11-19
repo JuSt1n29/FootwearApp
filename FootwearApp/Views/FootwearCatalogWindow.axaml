@@ -1,42 +1,185 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="FootwearApp.FootwearCatalogWindow"
-        Title="Керування каталогом взуття" Width="850" Height="550">
-    
+        Title="Каталог взуття (VIEW + CRUD)" Width="1250" Height="700">
+
     <Grid RowDefinitions="Auto, Auto, *" Margin="15" RowSpacing="10">
-        <TextBlock Grid.Row="0" Text="Головний каталог взуття" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Grid.Row="0" Text="Головний каталог взуття (відображення з VIEW)" FontSize="18" FontWeight="Bold"/>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
-            <StackPanel Spacing="2">
-                <TextBlock Text="Name" FontSize="10" Foreground="Gray"/>
-                <TextBox x:Name="NameBox" Width="140" Height="28"/>
-            </StackPanel>
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="6" Padding="10">
+            <StackPanel Spacing="8">
+                <WrapPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Артикул (PK)" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="ArticleBox" Width="110" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Назва моделі" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="NameBox" Width="150" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Ціна" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="PriceBox" Width="85" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Колір" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="ColorBox" Width="95" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Розміри" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="SizesBox" Width="95" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Сезон" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="SeasonBox" Width="95" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Висота халяви" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="ShaftHeightBox" Width="85" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Повнота" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="WidthFitBox" Width="75" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Застібка" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="FastenerBox" Width="95" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Колекція" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="CollectionBox" Width="105" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Гарантія (міс.)" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="WarrantyBox" Width="80" Height="28"/>
+                    </StackPanel>
+                </WrapPanel>
 
-            <StackPanel Spacing="2">
-                <TextBlock Text="Price" FontSize="10" Foreground="Gray"/>
-                <TextBox x:Name="PriceBox" Width="90" Height="28"/>
-            </StackPanel>
+                <WrapPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Бренд" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="BrandCombo" Width="125" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Тип взуття" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="ShoeTypeCombo" Width="125" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Аудиторія" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="AudienceCombo" Width="115" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Категорія" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="CategoryCombo" Width="125" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Країна" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="CountryCombo" Width="115" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Стиль" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="StyleCombo" Width="115" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Тип підошви" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="SoleCombo" Width="115" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </WrapPanel>
 
-            <StackPanel Spacing="2">
-                <TextBlock Text="Color" FontSize="10" Foreground="Gray"/>
-                <TextBox x:Name="ColorBox" Width="100" Height="28"/>
-            </StackPanel>
+                <WrapPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Матеріал верху" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="UpperMatCombo" Width="135" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Матеріал підкладки" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="LiningMatCombo" Width="135" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Матеріал підошви" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="SoleMatCombo" Width="135" Height="28">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{ReflectionBinding nazva}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
 
-            <StackPanel Spacing="2">
-                <TextBlock Text="ID (Update/Delete)" FontSize="10" Foreground="Gray"/>
-                <TextBox x:Name="UpdateIdBox" Width="120" Height="28" IsReadOnly="True"/>
-            </StackPanel>
+                    <CheckBox x:Name="MembraneCheck" Content="Мембрана є" VerticalAlignment="Bottom" Margin="10,0,20,5"/>
 
-            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Bottom">
-                <Button Content="Add" Click="OnAddClick" Background="#D4EDDA"/>
-                <Button Content="Update" Click="OnUpdateClick" Background="#FFF3CD"/>
-                <Button Content="Delete" Click="OnDeleteClick" Background="#F8D7DA"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom" Margin="0,0,0,3">
+                        <Button Content="Add" Click="OnAddClick" Background="#D4EDDA" FontWeight="SemiBold"/>
+                        <Button Content="Update" Click="OnUpdateClick" Background="#FFF3CD" FontWeight="SemiBold"/>
+                        <Button Content="Delete" Click="OnDeleteClick" Background="#F8D7DA" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </WrapPanel>
             </StackPanel>
-        </StackPanel>
+        </Border>
 
         <DataGrid Grid.Row="2" x:Name="MainDataGrid"
-                  AutoGenerateColumns="True"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
                   SelectionMode="Single"
-                  SelectionChanged="OnSelectionChanged"/>
+                  SelectionChanged="OnSelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Артикул" Binding="{ReflectionBinding article}" Width="90"/>
+                <DataGridTextColumn Header="Назва" Binding="{ReflectionBinding name}" Width="140"/>
+                <DataGridTextColumn Header="Бренд" Binding="{ReflectionBinding brand_name}" Width="100"/>
+                <DataGridTextColumn Header="Тип" Binding="{ReflectionBinding shoe_type_name}" Width="100"/>
+                <DataGridTextColumn Header="Аудиторія" Binding="{ReflectionBinding audience_name}" Width="95"/>
+                <DataGridTextColumn Header="Категорія" Binding="{ReflectionBinding category_name}" Width="100"/>
+                <DataGridTextColumn Header="Країна" Binding="{ReflectionBinding country_name}" Width="95"/>
+                <DataGridTextColumn Header="Верх" Binding="{ReflectionBinding upper_material_name}" Width="100"/>
+                <DataGridTextColumn Header="Підкладка" Binding="{ReflectionBinding lining_material_name}" Width="100"/>
+                <DataGridTextColumn Header="Мат. підошви" Binding="{ReflectionBinding sole_material_name}" Width="100"/>
+                <DataGridTextColumn Header="Тип підошви" Binding="{ReflectionBinding sole_name}" Width="95"/>
+                <DataGridTextColumn Header="Стиль" Binding="{ReflectionBinding style_name}" Width="90"/>
+                <DataGridTextColumn Header="Колір" Binding="{ReflectionBinding color}" Width="80"/>
+                <DataGridTextColumn Header="Розміри" Binding="{ReflectionBinding sizes}" Width="90"/>
+                <DataGridTextColumn Header="Сезон" Binding="{ReflectionBinding season}" Width="80"/>
+                <DataGridTextColumn Header="Ціна" Binding="{ReflectionBinding price}" Width="80"/>
+                <DataGridTextColumn Header="Мембрана" Binding="{ReflectionBinding membrane}" Width="115"/>
+                <DataGridTextColumn Header="Халява" Binding="{ReflectionBinding shaft_height}" Width="75"/>
+                <DataGridTextColumn Header="Повнота" Binding="{ReflectionBinding width_fit}" Width="75"/>
+                <DataGridTextColumn Header="Застібка" Binding="{ReflectionBinding fastener}" Width="90"/>
+                <DataGridTextColumn Header="Колекція" Binding="{ReflectionBinding collection}" Width="95"/>
+                <DataGridTextColumn Header="Гарантія" Binding="{ReflectionBinding warranty_months}" Width="75"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>

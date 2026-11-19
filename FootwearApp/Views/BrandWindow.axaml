@@ -1,25 +1,31 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="FootwearApp.BrandWindow"
-        Title="Довідник: Brand" Width="700" Height="450">
+        Title="Довідник: Brand" Width="750" Height="450">
     
     <Grid RowDefinitions="Auto, Auto, *" Margin="15" RowSpacing="10">
-        <TextBlock Grid.Row="0" Text="Редагування довідника: Brand" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Grid.Row="0" Text="Редагування довідника: Brand (VIEW)" FontSize="18" FontWeight="Bold"/>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
             <StackPanel Spacing="2">
-                <TextBlock Text="Name" FontSize="10" Foreground="Gray"/>
-                <TextBox x:Name="NameBox" Width="130" Height="28"/>
+                <TextBlock Text="Назва бренду" FontSize="10" Foreground="Gray"/>
+                <TextBox x:Name="NameBox" Width="160" Height="30"/>
             </StackPanel>
 
             <StackPanel Spacing="2">
-                <TextBlock Text="Country ID" FontSize="10" Foreground="Gray"/>
-                <TextBox x:Name="CountryIdBox" Width="100" Height="28"/>
+                <TextBlock Text="Країна" FontSize="10" Foreground="Gray"/>
+                <ComboBox x:Name="CountryCombo" Width="160" Height="30">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{ReflectionBinding nazva}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
             </StackPanel>
 
             <StackPanel Spacing="2">
                 <TextBlock Text="ID (Update/Delete)" FontSize="10" Foreground="Gray"/>
-                <TextBox x:Name="UpdateIdBox" Width="120" Height="28" IsReadOnly="True"/>
+                <TextBox x:Name="UpdateIdBox" Width="110" Height="30" IsReadOnly="True"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Bottom">
@@ -30,8 +36,15 @@
         </StackPanel>
 
         <DataGrid Grid.Row="2" x:Name="MainDataGrid"
-                  AutoGenerateColumns="True"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
                   SelectionMode="Single"
-                  SelectionChanged="OnSelectionChanged"/>
+                  SelectionChanged="OnSelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{ReflectionBinding id}" Width="70"/>
+                <DataGridTextColumn Header="Бренд" Binding="{ReflectionBinding nazva}" Width="220"/>
+                <DataGridTextColumn Header="Країна" Binding="{ReflectionBinding country_name}" Width="220"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>

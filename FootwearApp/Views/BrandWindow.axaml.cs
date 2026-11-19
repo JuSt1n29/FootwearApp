@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using FootwearApp.Repositories;
@@ -7,12 +10,26 @@ namespace FootwearApp
 {
     public partial class BrandWindow : Window
     {
-        private BrandRep repo = new BrandRep();
+        private readonly BrandRep repo = new BrandRep();
+        private readonly CountryRep countryRepo = new CountryRep();
+        private List<CountryTable> countries = new List<CountryTable>();
 
         public BrandWindow()
         {
             InitializeComponent();
-            LoadData();
+            Opened += (_, _) =>
+            {
+                try
+                {
+                    countries = countryRepo.GetAll().ToList();
+                    CountryCombo.ItemsSource = countries;
+                    LoadData();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Помилка завантаження BrandWindow: " + ex.Message);
+                }
+            };
         }
 
         private void LoadData()
@@ -26,8 +43,8 @@ namespace FootwearApp
             if (MainDataGrid.SelectedItem is BrandTable item)
             {
                 NameBox.Text = item.nazva;
-                CountryIdBox.Text = item.id_country.ToString();
                 UpdateIdBox.Text = item.id.ToString();
+                CountryCombo.SelectedItem = countries.FirstOrDefault(c => c.nazva == item.country_name);
             }
         }
 
@@ -44,15 +61,17 @@ namespace FootwearApp
         private void OnAddClick(object? sender, RoutedEventArgs e)
         {
             string name = NameBox.Text?.Trim() ?? "";
-            if (string.IsNullOrEmpty(name) || !int.TryParse(CountryIdBox.Text, out int countryId)) return;
+            if (string.IsNullOrEmpty(name)) return;
 
+            int countryId = CountryCombo.SelectedItem is CountryTable selectedCountry ? selectedCountry.id : 0;
             int nextId = GetNextId();
+
             if (repo.Add(new BrandTable(nextId, name, countryId)))
             {
                 LoadData();
                 NameBox.Text = "";
-                CountryIdBox.Text = "";
                 UpdateIdBox.Text = "";
+                CountryCombo.SelectedItem = null;
             }
         }
 
@@ -60,9 +79,14 @@ namespace FootwearApp
         {
             if (!int.TryParse(UpdateIdBox.Text, out int id) || id <= 0) return;
             string name = NameBox.Text?.Trim() ?? "";
-            if (string.IsNullOrEmpty(name) || !int.TryParse(CountryIdBox.Text, out int countryId)) return;
+            if (string.IsNullOrEmpty(name)) return;
 
-            if (repo.Update(new BrandTable(id, name, countryId))) LoadData();
+            int countryId = CountryCombo.SelectedItem is CountryTable selectedCountry ? selectedCountry.id : 0;
+
+            if (repo.Update(new BrandTable(id, name, countryId)))
+            {
+                LoadData();
+            }
         }
 
         private void OnDeleteClick(object? sender, RoutedEventArgs e)
@@ -73,8 +97,8 @@ namespace FootwearApp
             {
                 LoadData();
                 NameBox.Text = "";
-                CountryIdBox.Text = "";
                 UpdateIdBox.Text = "";
+                CountryCombo.SelectedItem = null;
             }
         }
     }
