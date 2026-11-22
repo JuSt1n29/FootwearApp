@@ -8,6 +8,21 @@ namespace FootwearApp
         public MainWindow()
         {
             InitializeComponent();
+            ApplyRolePermissions();
+        }
+
+        private void ApplyRolePermissions()
+        {
+            string roleLabel = Session.CurrentRole switch
+            {
+                "admin" => "Адміністратор",
+                "user" => "Користувач",
+                _ => "Гість"
+            };
+            UserInfoText.Text = $"Ви увійшли як: {Session.CurrentUser?.login ?? "Гість"} ({roleLabel})";
+
+            // Гість може переглядати лише каталог — приховуємо довідники
+            DictionariesPanel.IsVisible = !Session.IsGuest;
         }
 
         private void OpenCountryWin(object? sender, RoutedEventArgs e) => new CountryWindow().Show();
@@ -19,5 +34,12 @@ namespace FootwearApp
         private void OpenAudienceWin(object? sender, RoutedEventArgs e) => new AudienceWindow().Show();
         private void OpenBrandWin(object? sender, RoutedEventArgs e) => new BrandWindow().Show();
         private void OpenCatalogViewWin(object? sender, RoutedEventArgs e) => new FootwearCatalogWindow().Show();
+
+        private void OnLogoutClick(object? sender, RoutedEventArgs e)
+        {
+            Session.CurrentUser = null;
+            new LoginWindow().Show();
+            Close();
+        }
     }
 }

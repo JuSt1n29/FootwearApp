@@ -48,7 +48,7 @@
           "dependencies": {
             "Avalonia": {
               "target": "Package",
-              "version": "[12.1.4, )"
+              "version": "[12.1.6, )"
             },
             "Avalonia.Controls.DataGrid": {
               "target": "Package",
@@ -56,15 +56,15 @@
             },
             "Avalonia.Desktop": {
               "target": "Package",
-              "version": "[12.1.4, )"
+              "version": "[12.1.6, )"
             },
             "Avalonia.Fonts.Inter": {
               "target": "Package",
-              "version": "[12.1.4, )"
+              "version": "[12.1.6, )"
             },
             "Avalonia.Themes.Fluent": {
               "target": "Package",
-              "version": "[12.1.4, )"
+              "version": "[12.1.6, )"
             },
             "AvaloniaUI.DiagnosticsSupport": {
               "target": "Package",
@@ -72,11 +72,11 @@
             },
             "MySql.Data": {
               "target": "Package",
-              "version": "[26.7.0, )"
+              "version": "[26.10.0, )"
             },
             "MySqlConnector": {
               "target": "Package",
-              "version": "[2.6.2, )"
+              "version": "[3.0.0, )"
             }
           },
           "imports": [
@@ -93,7 +93,7 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[10.0.12, 10.0.12]"
+              "version": "[10.0.14, 10.0.14]"
             }
           ],
           "frameworkReferences": {
@@ -101,7 +101,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.112/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -12,6 +12,7 @@ namespace FootwearApp
         public MaterialWindow()
         {
             InitializeComponent();
+            EditPanel.IsVisible = Session.IsAdmin;
             LoadData();
         }
 
@@ -23,6 +24,7 @@ namespace FootwearApp
 
         private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             if (MainDataGrid.SelectedItem is MaterialTable item)
             {
                 NameBox.Text = item.nazva;
@@ -42,6 +44,7 @@ namespace FootwearApp
 
         private void OnAddClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             string name = NameBox.Text?.Trim() ?? "";
             if (string.IsNullOrEmpty(name)) return;
             int nextId = GetNextId();
@@ -55,6 +58,7 @@ namespace FootwearApp
 
         private void OnUpdateClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             if (!int.TryParse(UpdateIdBox.Text, out int id) || id <= 0) return;
             string name = NameBox.Text?.Trim() ?? "";
             if (string.IsNullOrEmpty(name)) return;
@@ -63,6 +67,7 @@ namespace FootwearApp
 
         private void OnDeleteClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             if (!int.TryParse(UpdateIdBox.Text, out int id) || id <= 0) return;
             if (repo.Delete(new MaterialTable(id, "")))
             {

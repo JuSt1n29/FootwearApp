@@ -4,9 +4,9 @@
         Title="Довідник: Brand" Width="750" Height="450">
     
     <Grid RowDefinitions="Auto, Auto, *" Margin="15" RowSpacing="10">
-        <TextBlock Grid.Row="0" Text="Редагування довідника: Brand (VIEW)" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Grid.Row="0" Text="Довідник: Brand (VIEW)" FontSize="18" FontWeight="Bold"/>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+        <StackPanel Grid.Row="1" x:Name="EditPanel" Orientation="Horizontal" Spacing="10">
             <StackPanel Spacing="2">
                 <TextBlock Text="Назва бренду" FontSize="10" Foreground="Gray"/>
                 <TextBox x:Name="NameBox" Width="160" Height="30"/>

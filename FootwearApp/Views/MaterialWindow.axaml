@@ -3,8 +3,8 @@
         x:Class="FootwearApp.MaterialWindow"
         Title="Довідник: Material" Width="650" Height="450">
     <Grid RowDefinitions="Auto, Auto, *" Margin="15" RowSpacing="10">
-        <TextBlock Grid.Row="0" Text="Редагування довідника: Material" FontSize="18" FontWeight="Bold"/>
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+        <TextBlock Grid.Row="0" Text="Довідник: Material" FontSize="18" FontWeight="Bold"/>
+        <StackPanel Grid.Row="1" x:Name="EditPanel" Orientation="Horizontal" Spacing="10">
             <StackPanel Spacing="2">
                 <TextBlock Text="Name" FontSize="10" Foreground="Gray"/>
                 <TextBox x:Name="NameBox" Width="150" Height="28"/>
@@ -19,6 +19,6 @@
                 <Button Content="Delete" Click="OnDeleteClick" Background="#F8D7DA"/>
             </StackPanel>
         </StackPanel>
-        <DataGrid Grid.Row="2" x:Name="MainDataGrid" AutoGenerateColumns="True" SelectionMode="Single" SelectionChanged="OnSelectionChanged"/>
+        <DataGrid Grid.Row="2" x:Name="MainDataGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionMode="Single" SelectionChanged="OnSelectionChanged"/>
     </Grid>
 </Window>

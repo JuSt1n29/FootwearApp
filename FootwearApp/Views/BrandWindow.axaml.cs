@@ -17,12 +17,16 @@ namespace FootwearApp
         public BrandWindow()
         {
             InitializeComponent();
+            EditPanel.IsVisible = Session.IsAdmin;
             Opened += (_, _) =>
             {
                 try
                 {
-                    countries = countryRepo.GetAll().ToList();
-                    CountryCombo.ItemsSource = countries;
+                    if (Session.IsAdmin)
+                    {
+                        countries = countryRepo.GetAll().ToList();
+                        CountryCombo.ItemsSource = countries;
+                    }
                     LoadData();
                 }
                 catch (Exception ex)
@@ -40,6 +44,7 @@ namespace FootwearApp
 
         private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             if (MainDataGrid.SelectedItem is BrandTable item)
             {
                 NameBox.Text = item.nazva;
@@ -60,6 +65,7 @@ namespace FootwearApp
 
         private void OnAddClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             string name = NameBox.Text?.Trim() ?? "";
             if (string.IsNullOrEmpty(name)) return;
 
@@ -77,6 +83,7 @@ namespace FootwearApp
 
         private void OnUpdateClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             if (!int.TryParse(UpdateIdBox.Text, out int id) || id <= 0) return;
             string name = NameBox.Text?.Trim() ?? "";
             if (string.IsNullOrEmpty(name)) return;
@@ -91,6 +98,7 @@ namespace FootwearApp
 
         private void OnDeleteClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             if (!int.TryParse(UpdateIdBox.Text, out int id) || id <= 0) return;
 
             if (repo.Delete(new BrandTable(id, "", 0)))

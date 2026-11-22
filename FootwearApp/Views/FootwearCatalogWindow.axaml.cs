@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -11,15 +12,21 @@ namespace FootwearApp
     public partial class FootwearCatalogWindow : Window
     {
         private readonly FootwearCatalogRep repo = new FootwearCatalogRep();
+        private List<FootwearCatalogTable> allItems = new List<FootwearCatalogTable>();
 
         public FootwearCatalogWindow()
         {
             InitializeComponent();
+            ApplyRolePermissions();
+
             Opened += (_, _) =>
             {
                 try
                 {
-                    LoadLookups();
+                    if (Session.IsAdmin)
+                    {
+                        LoadLookups();
+                    }
                     LoadData();
                 }
                 catch (Exception ex)
@@ -27,6 +34,14 @@ namespace FootwearApp
                     Console.WriteLine("Помилка завантаження FootwearCatalogWindow: " + ex.Message);
                 }
             };
+        }
+
+        private void ApplyRolePermissions()
+        {
+            // Гість: тільки перегляд таблиці (без пошуку/фільтрів та без редагування)
+            SearchFilterPanel.IsVisible = !Session.IsGuest;
+            // Адмін: може редагувати; user та guest — не бачать панель CRUD
+            CrudPanel.IsVisible = Session.IsAdmin;
         }
 
         private void LoadLookups()
@@ -47,12 +62,77 @@ namespace FootwearApp
 
         private void LoadData()
         {
+            allItems = repo.GetAll().ToList();
+            PopulateFilterCombos();
+            ApplyFilters();
+        }
+
+        private void PopulateFilterCombos()
+        {
+            var brands = new List<string> { "Всі" };
+            brands.AddRange(allItems.Select(x => x.brand_name).Where(x => !string.IsNullOrEmpty(x)).Distinct().OrderBy(x => x));
+            FilterBrandCombo.ItemsSource = brands;
+            FilterBrandCombo.SelectedIndex = 0;
+
+            var categories = new List<string> { "Всі" };
+            categories.AddRange(allItems.Select(x => x.category_name).Where(x => !string.IsNullOrEmpty(x)).Distinct().OrderBy(x => x));
+            FilterCategoryCombo.ItemsSource = categories;
+            FilterCategoryCombo.SelectedIndex = 0;
+
+            var seasons = new List<string> { "Всі" };
+            seasons.AddRange(allItems.Select(x => x.season).Where(x => !string.IsNullOrEmpty(x)).Distinct().OrderBy(x => x));
+            FilterSeasonCombo.ItemsSource = seasons;
+            FilterSeasonCombo.SelectedIndex = 0;
+        }
+
+        private void ApplyFilters()
+        {
+            IEnumerable<FootwearCatalogTable> filtered = allItems;
+
+            string query = SearchBox?.Text?.Trim().ToLower() ?? "";
+            if (!string.IsNullOrEmpty(query))
+            {
+                filtered = filtered.Where(x =>
+                    x.name.ToLower().Contains(query) ||
+                    x.article.ToString().Contains(query));
+            }
+
+            if (FilterBrandCombo?.SelectedItem is string brand && brand != "Всі")
+                filtered = filtered.Where(x => x.brand_name == brand);
+
+            if (FilterCategoryCombo?.SelectedItem is string category && category != "Всі")
+                filtered = filtered.Where(x => x.category_name == category);
+
+            if (FilterSeasonCombo?.SelectedItem is string season && season != "Всі")
+                filtered = filtered.Where(x => x.season == season);
+
             MainDataGrid.ItemsSource = null;
-            MainDataGrid.ItemsSource = repo.GetAll();
+            MainDataGrid.ItemsSource = filtered.ToList();
+        }
+
+        private void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void OnFilterSelectionChanged(object? sender, SelectionChangedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void OnResetFiltersClick(object? sender, RoutedEventArgs e)
+        {
+            SearchBox.Text = "";
+            FilterBrandCombo.SelectedIndex = 0;
+            FilterCategoryCombo.SelectedIndex = 0;
+            FilterSeasonCombo.SelectedIndex = 0;
+            ApplyFilters();
         }
 
         private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
+
             if (MainDataGrid.SelectedItem is FootwearCatalogTable item)
             {
                 ArticleBox.Text = item.article.ToString();
@@ -111,7 +191,6 @@ namespace FootwearApp
             string name = NameBox.Text?.Trim() ?? "";
             if (string.IsNullOrEmpty(name)) return null;
 
-            // В БД стоїть CHECK (price > 0)
             if (!int.TryParse(PriceBox.Text?.Trim(), out int price) || price <= 0) return null;
 
             int.TryParse(WarrantyBox.Text?.Trim(), out int warranty);
@@ -162,6 +241,7 @@ namespace FootwearApp
 
         private void OnAddClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             var entity = BuildEntityFromForm();
             if (entity == null) return;
 
@@ -174,6 +254,7 @@ namespace FootwearApp
 
         private void OnUpdateClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             var entity = BuildEntityFromForm();
             if (entity == null) return;
 
@@ -185,6 +266,7 @@ namespace FootwearApp
 
         private void OnDeleteClick(object? sender, RoutedEventArgs e)
         {
+            if (!Session.IsAdmin) return;
             if (!int.TryParse(ArticleBox.Text?.Trim(), out int article) || article <= 0) return;
 
             if (repo.Delete(new FootwearCatalogTable { article = article }))

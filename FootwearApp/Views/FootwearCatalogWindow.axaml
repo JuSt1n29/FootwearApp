@@ -1,12 +1,36 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="FootwearApp.FootwearCatalogWindow"
-        Title="Каталог взуття (VIEW + CRUD)" Width="1250" Height="700">
+        Title="Каталог взуття (VIEW + CRUD)" Width="1250" Height="740">
 
-    <Grid RowDefinitions="Auto, Auto, *" Margin="15" RowSpacing="10">
+    <Grid RowDefinitions="Auto, Auto, Auto, *" Margin="15" RowSpacing="10">
         <TextBlock Grid.Row="0" Text="Головний каталог взуття (відображення з VIEW)" FontSize="18" FontWeight="Bold"/>
 
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="6" Padding="10">
+        <!-- Панель пошуку та фільтрації (доступна для user та admin, прихована для guest) -->
+        <Border Grid.Row="1" x:Name="SearchFilterPanel" BorderBrush="#B8DAFF" Background="#F4F9FF" BorderThickness="1" CornerRadius="6" Padding="10">
+            <WrapPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Пошук (назва або артикул)" FontSize="10" Foreground="Gray"/>
+                    <TextBox x:Name="SearchBox" Width="190" Height="28" TextChanged="OnSearchTextChanged"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Фільтр: Бренд" FontSize="10" Foreground="Gray"/>
+                    <ComboBox x:Name="FilterBrandCombo" Width="140" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Фільтр: Категорія" FontSize="10" Foreground="Gray"/>
+                    <ComboBox x:Name="FilterCategoryCombo" Width="140" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Фільтр: Сезон" FontSize="10" Foreground="Gray"/>
+                    <ComboBox x:Name="FilterSeasonCombo" Width="130" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
+                </StackPanel>
+                <Button Content="Скинути фільтри" Click="OnResetFiltersClick" VerticalAlignment="Bottom" Height="28"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Панель редагування CRUD (доступна тільки для admin) -->
+        <Border Grid.Row="2" x:Name="CrudPanel" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="6" Padding="10">
             <StackPanel Spacing="8">
                 <WrapPanel Orientation="Horizontal">
                     <StackPanel Margin="0,0,10,5">
@@ -151,7 +175,7 @@
             </StackPanel>
         </Border>
 
-        <DataGrid Grid.Row="2" x:Name="MainDataGrid"
+        <DataGrid Grid.Row="3" x:Name="MainDataGrid"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   SelectionMode="Single"
