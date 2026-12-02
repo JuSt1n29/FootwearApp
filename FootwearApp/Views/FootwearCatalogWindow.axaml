@@ -1,40 +1,74 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="FootwearApp.FootwearCatalogWindow"
-        Title="Каталог взуття (VIEW + CRUD)" Width="1250" Height="740">
+        Title="Каталог взуття" Width="1250" Height="760">
 
     <Grid RowDefinitions="Auto, Auto, Auto, *" Margin="15" RowSpacing="10">
-        <TextBlock Grid.Row="0" Text="Головний каталог взуття (відображення з VIEW)" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Grid.Row="0" Text="Каталог взуття" FontSize="18" FontWeight="Bold"/>
 
-        <!-- Панель пошуку та фільтрації (доступна для user та admin, прихована для guest) -->
+        <!-- Панель пошуку та фільтрації -->
         <Border Grid.Row="1" x:Name="SearchFilterPanel" BorderBrush="#B8DAFF" Background="#F4F9FF" BorderThickness="1" CornerRadius="6" Padding="10">
-            <WrapPanel Orientation="Horizontal">
-                <StackPanel Margin="0,0,10,0">
-                    <TextBlock Text="Пошук (назва або артикул)" FontSize="10" Foreground="Gray"/>
-                    <TextBox x:Name="SearchBox" Width="190" Height="28" TextChanged="OnSearchTextChanged"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,10,0">
-                    <TextBlock Text="Фільтр: Бренд" FontSize="10" Foreground="Gray"/>
-                    <ComboBox x:Name="FilterBrandCombo" Width="140" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,10,0">
-                    <TextBlock Text="Фільтр: Категорія" FontSize="10" Foreground="Gray"/>
-                    <ComboBox x:Name="FilterCategoryCombo" Width="140" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,10,0">
-                    <TextBlock Text="Фільтр: Сезон" FontSize="10" Foreground="Gray"/>
-                    <ComboBox x:Name="FilterSeasonCombo" Width="130" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
-                </StackPanel>
-                <Button Content="Скинути фільтри" Click="OnResetFiltersClick" VerticalAlignment="Bottom" Height="28"/>
-            </WrapPanel>
+            <StackPanel Spacing="8">
+                <WrapPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Пошук за назвою або артикулом" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="SearchBox" Width="210" Height="28" TextChanged="OnSearchTextChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Бренд" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="FilterBrandCombo" Width="140" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Категорія" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="FilterCategoryCombo" Width="140" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Країна бренду" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="FilterCountryCombo" Width="135" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,5">
+                        <TextBlock Text="Сезон" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="FilterSeasonCombo" Width="165" Height="28" SelectionChanged="OnFilterSelectionChanged"/>
+                    </StackPanel>
+                </WrapPanel>
+
+                <WrapPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Ціна від, грн" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="MinPriceBox" Width="85" Height="28" TextChanged="OnSearchTextChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Ціна до, грн" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="MaxPriceBox" Width="85" Height="28" TextChanged="OnSearchTextChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Гарантія від (міс.)" FontSize="10" Foreground="Gray"/>
+                        <TextBox x:Name="MinWarrantyBox" Width="95" Height="28" TextChanged="OnSearchTextChanged"/>
+                    </StackPanel>
+                    <CheckBox x:Name="FilterMembraneCheck" Content="Тільки з мембраною"
+                              VerticalAlignment="Bottom" Margin="5,0,15,4"
+                              IsCheckedChanged="OnFilterCheckChanged"/>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Сортування" FontSize="10" Foreground="Gray"/>
+                        <ComboBox x:Name="SortCombo" Width="215" Height="28" SelectionChanged="OnFilterSelectionChanged">
+                            <ComboBoxItem Content="За замовчуванням" Tag="default" IsSelected="True"/>
+                            <ComboBoxItem Content="Ціна: від дешевих до дорогих" Tag="price_asc"/>
+                            <ComboBoxItem Content="Ціна: від дорогих до дешевих" Tag="price_desc"/>
+                            <ComboBoxItem Content="Більша гарантія, нижча ціна" Tag="warranty_price"/>
+                            <ComboBoxItem Content="Бренд і модель за алфавітом" Tag="brand_model"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <Button Content="Скинути фільтри" Click="OnResetFiltersClick" VerticalAlignment="Bottom" Height="28"/>
+                </WrapPanel>
+            </StackPanel>
         </Border>
 
-        <!-- Панель редагування CRUD (доступна тільки для admin) -->
+        <!-- Панель редагування (тільки для адміністратора) -->
         <Border Grid.Row="2" x:Name="CrudPanel" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="6" Padding="10">
             <StackPanel Spacing="8">
                 <WrapPanel Orientation="Horizontal">
                     <StackPanel Margin="0,0,10,5">
-                        <TextBlock Text="Артикул (PK)" FontSize="10" Foreground="Gray"/>
+                        <TextBlock Text="Артикул" FontSize="10" Foreground="Gray"/>
                         <TextBox x:Name="ArticleBox" Width="110" Height="28"/>
                     </StackPanel>
                     <StackPanel Margin="0,0,10,5">
@@ -167,9 +201,9 @@
                     <CheckBox x:Name="MembraneCheck" Content="Мембрана є" VerticalAlignment="Bottom" Margin="10,0,20,5"/>
 
                     <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom" Margin="0,0,0,3">
-                        <Button Content="Add" Click="OnAddClick" Background="#D4EDDA" FontWeight="SemiBold"/>
-                        <Button Content="Update" Click="OnUpdateClick" Background="#FFF3CD" FontWeight="SemiBold"/>
-                        <Button Content="Delete" Click="OnDeleteClick" Background="#F8D7DA" FontWeight="SemiBold"/>
+                        <Button Content="Додати" Click="OnAddClick" Background="#D4EDDA" FontWeight="SemiBold"/>
+                        <Button Content="Оновити" Click="OnUpdateClick" Background="#FFF3CD" FontWeight="SemiBold"/>
+                        <Button Content="Видалити" Click="OnDeleteClick" Background="#F8D7DA" FontWeight="SemiBold"/>
                     </StackPanel>
                 </WrapPanel>
             </StackPanel>

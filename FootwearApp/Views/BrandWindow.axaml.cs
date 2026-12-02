@@ -13,6 +13,7 @@ namespace FootwearApp
         private readonly BrandRep repo = new BrandRep();
         private readonly CountryRep countryRepo = new CountryRep();
         private List<CountryTable> countries = new List<CountryTable>();
+        private List<BrandTable> allBrands = new List<BrandTable>();
 
         public BrandWindow()
         {
@@ -38,8 +39,69 @@ namespace FootwearApp
 
         private void LoadData()
         {
+            allBrands = repo.GetAll().ToList();
+            PopulateCountryFilter();
+            ApplyFilters();
+        }
+
+        private void PopulateCountryFilter()
+        {
+            var countryNames = new List<string> { "Всі" };
+            countryNames.AddRange(allBrands
+                .Select(b => b.country_name)
+                .Where(c => !string.IsNullOrEmpty(c))
+                .Distinct()
+                .OrderBy(c => c));
+
+            FilterCountryCombo.ItemsSource = countryNames;
+            FilterCountryCombo.SelectedIndex = 0;
+        }
+
+        private void ApplyFilters()
+        {
+            if (MainDataGrid == null) return;
+
+            string sortTag = (SortCombo?.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "default";
+
+            // Виклик методів сортування з репозиторію BrandRep (ЛР 4)
+            IEnumerable<BrandTable> items = sortTag switch
+            {
+                "name_asc" => repo.GetAllSortedByName(true),
+                "name_desc" => repo.GetAllSortedByName(false),
+                _ => repo.GetAll()
+            };
+
+            string query = SearchBox?.Text?.Trim().ToLower() ?? "";
+            if (!string.IsNullOrEmpty(query))
+            {
+                items = items.Where(b => b.nazva.ToLower().Contains(query));
+            }
+
+            if (FilterCountryCombo?.SelectedItem is string country && country != "Всі")
+            {
+                items = items.Where(b => b.country_name == country);
+            }
+
             MainDataGrid.ItemsSource = null;
-            MainDataGrid.ItemsSource = repo.GetAll();
+            MainDataGrid.ItemsSource = items.ToList();
+        }
+
+        private void OnFilterChanged(object? sender, TextChangedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void OnSelectionFilterChanged(object? sender, SelectionChangedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void OnResetFiltersClick(object? sender, RoutedEventArgs e)
+        {
+            SearchBox.Text = "";
+            FilterCountryCombo.SelectedIndex = 0;
+            SortCombo.SelectedIndex = 0;
+            ApplyFilters();
         }
 
         private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)

@@ -79,7 +79,12 @@ namespace FootwearApp
             FilterCategoryCombo.ItemsSource = categories;
             FilterCategoryCombo.SelectedIndex = 0;
 
-            var seasons = new List<string> { "Всі" };
+            var countries = new List<string> { "Всі" };
+            countries.AddRange(allItems.Select(x => x.country_name).Where(x => !string.IsNullOrEmpty(x)).Distinct().OrderBy(x => x));
+            FilterCountryCombo.ItemsSource = countries;
+            FilterCountryCombo.SelectedIndex = 0;
+
+            var seasons = new List<string> { "Всі", "Крім літнього", "Зима або Демісезон" };
             seasons.AddRange(allItems.Select(x => x.season).Where(x => !string.IsNullOrEmpty(x)).Distinct().OrderBy(x => x));
             FilterSeasonCombo.ItemsSource = seasons;
             FilterSeasonCombo.SelectedIndex = 0;
@@ -87,27 +92,35 @@ namespace FootwearApp
 
         private void ApplyFilters()
         {
-            IEnumerable<FootwearCatalogTable> filtered = allItems;
+            if (MainDataGrid == null) return;
 
-            string query = SearchBox?.Text?.Trim().ToLower() ?? "";
-            if (!string.IsNullOrEmpty(query))
-            {
-                filtered = filtered.Where(x =>
-                    x.name.ToLower().Contains(query) ||
-                    x.article.ToString().Contains(query));
-            }
+            string query = SearchBox?.Text?.Trim() ?? "";
+            string? brand = FilterBrandCombo?.SelectedItem as string;
+            string? category = FilterCategoryCombo?.SelectedItem as string;
+            string? country = FilterCountryCombo?.SelectedItem as string;
+            string? seasonMode = FilterSeasonCombo?.SelectedItem as string;
+            string sortBy = (SortCombo?.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "default";
 
-            if (FilterBrandCombo?.SelectedItem is string brand && brand != "Всі")
-                filtered = filtered.Where(x => x.brand_name == brand);
+            int? minPrice = int.TryParse(MinPriceBox?.Text?.Trim(), out int minP) && minP > 0 ? minP : null;
+            int? maxPrice = int.TryParse(MaxPriceBox?.Text?.Trim(), out int maxP) && maxP > 0 ? maxP : null;
+            int? minWarranty = int.TryParse(MinWarrantyBox?.Text?.Trim(), out int minW) && minW > 0 ? minW : null;
+            bool onlyMembrane = FilterMembraneCheck?.IsChecked == true;
 
-            if (FilterCategoryCombo?.SelectedItem is string category && category != "Всі")
-                filtered = filtered.Where(x => x.category_name == category);
-
-            if (FilterSeasonCombo?.SelectedItem is string season && season != "Всі")
-                filtered = filtered.Where(x => x.season == season);
+            var result = repo.SearchAndSort(
+                nameQuery: query,
+                brand: brand,
+                category: category,
+                seasonMode: seasonMode,
+                country: country,
+                minPrice: minPrice,
+                maxPrice: maxPrice,
+                minWarranty: minWarranty,
+                onlyWithMembrane: onlyMembrane,
+                sortBy: sortBy
+            ).ToList();
 
             MainDataGrid.ItemsSource = null;
-            MainDataGrid.ItemsSource = filtered.ToList();
+            MainDataGrid.ItemsSource = result;
         }
 
         private void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
@@ -120,12 +133,23 @@ namespace FootwearApp
             ApplyFilters();
         }
 
+        private void OnFilterCheckChanged(object? sender, RoutedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
         private void OnResetFiltersClick(object? sender, RoutedEventArgs e)
         {
             SearchBox.Text = "";
             FilterBrandCombo.SelectedIndex = 0;
             FilterCategoryCombo.SelectedIndex = 0;
+            FilterCountryCombo.SelectedIndex = 0;
             FilterSeasonCombo.SelectedIndex = 0;
+            MinPriceBox.Text = "";
+            MaxPriceBox.Text = "";
+            MinWarrantyBox.Text = "";
+            FilterMembraneCheck.IsChecked = false;
+            SortCombo.SelectedIndex = 0;
             ApplyFilters();
         }
 

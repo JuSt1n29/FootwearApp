@@ -1,12 +1,36 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="FootwearApp.BrandWindow"
-        Title="Довідник: Brand" Width="750" Height="450">
+        Title="Бренди" Width="820" Height="520">
     
-    <Grid RowDefinitions="Auto, Auto, *" Margin="15" RowSpacing="10">
-        <TextBlock Grid.Row="0" Text="Довідник: Brand (VIEW)" FontSize="18" FontWeight="Bold"/>
+    <Grid RowDefinitions="Auto, Auto, Auto, *" Margin="15" RowSpacing="10">
+        <TextBlock Grid.Row="0" Text="Довідник брендів" FontSize="18" FontWeight="Bold"/>
 
-        <StackPanel Grid.Row="1" x:Name="EditPanel" Orientation="Horizontal" Spacing="10">
+        <!-- Панель пошуку та сортування -->
+        <Border Grid.Row="1" BorderBrush="#B8DAFF" Background="#F4F9FF" BorderThickness="1" CornerRadius="6" Padding="10">
+            <WrapPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Пошук бренду" FontSize="10" Foreground="Gray"/>
+                    <TextBox x:Name="SearchBox" Width="170" Height="28" TextChanged="OnFilterChanged"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Країна" FontSize="10" Foreground="Gray"/>
+                    <ComboBox x:Name="FilterCountryCombo" Width="150" Height="28" SelectionChanged="OnSelectionFilterChanged"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Сортування" FontSize="10" Foreground="Gray"/>
+                    <ComboBox x:Name="SortCombo" Width="200" Height="28" SelectionChanged="OnSelectionFilterChanged">
+                        <ComboBoxItem Content="За замовчуванням" Tag="default" IsSelected="True"/>
+                        <ComboBoxItem Content="За алфавітом (А–Я)" Tag="name_asc"/>
+                        <ComboBoxItem Content="У зворотному порядку (Я–А)" Tag="name_desc"/>
+                    </ComboBox>
+                </StackPanel>
+                <Button Content="Скинути" Click="OnResetFiltersClick" VerticalAlignment="Bottom" Height="28"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Панель редагування (тільки для адміністратора) -->
+        <StackPanel Grid.Row="2" x:Name="EditPanel" Orientation="Horizontal" Spacing="10">
             <StackPanel Spacing="2">
                 <TextBlock Text="Назва бренду" FontSize="10" Foreground="Gray"/>
                 <TextBox x:Name="NameBox" Width="160" Height="30"/>
@@ -24,24 +48,24 @@
             </StackPanel>
 
             <StackPanel Spacing="2">
-                <TextBlock Text="ID (Update/Delete)" FontSize="10" Foreground="Gray"/>
+                <TextBlock Text="Код запису" FontSize="10" Foreground="Gray"/>
                 <TextBox x:Name="UpdateIdBox" Width="110" Height="30" IsReadOnly="True"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Bottom">
-                <Button Content="Add" Click="OnAddClick" Background="#D4EDDA"/>
-                <Button Content="Update" Click="OnUpdateClick" Background="#FFF3CD"/>
-                <Button Content="Delete" Click="OnDeleteClick" Background="#F8D7DA"/>
+                <Button Content="Додати" Click="OnAddClick" Background="#D4EDDA"/>
+                <Button Content="Оновити" Click="OnUpdateClick" Background="#FFF3CD"/>
+                <Button Content="Видалити" Click="OnDeleteClick" Background="#F8D7DA"/>
             </StackPanel>
         </StackPanel>
 
-        <DataGrid Grid.Row="2" x:Name="MainDataGrid"
+        <DataGrid Grid.Row="3" x:Name="MainDataGrid"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   SelectionMode="Single"
                   SelectionChanged="OnSelectionChanged">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{ReflectionBinding id}" Width="70"/>
+                <DataGridTextColumn Header="№" Binding="{ReflectionBinding id}" Width="70"/>
                 <DataGridTextColumn Header="Бренд" Binding="{ReflectionBinding nazva}" Width="220"/>
                 <DataGridTextColumn Header="Країна" Binding="{ReflectionBinding country_name}" Width="220"/>
             </DataGrid.Columns>
