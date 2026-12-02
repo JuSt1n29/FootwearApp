@@ -14,6 +14,7 @@
           "Avalonia.Fonts.Inter": "12.1.6",
           "Avalonia.Themes.Fluent": "12.1.6",
           "AvaloniaUI.DiagnosticsSupport": "2.2.3",
+          "BCrypt.Net-Next": "4.2.0",
           "MySql.Data": "26.10.0",
           "MySqlConnector": "3.0.0"
         },
@@ -257,6 +258,14 @@
           "lib/net10.0/AvaloniaUI.DiagnosticsSupport.Avalonia.dll": {
             "assemblyVersion": "2.2.3.0",
             "fileVersion": "2.2.3.0"
+          }
+        }
+      },
+      "BCrypt.Net-Next/4.2.0": {
+        "runtime": {
+          "lib/net10.0/BCrypt-Net-Next.dll": {
+            "assemblyVersion": "4.2.0.0",
+            "fileVersion": "4.2.0.0"
           }
         }
       },
@@ -829,6 +838,13 @@
       "sha512": "sha512-kQCInYusi2c9tjd9hV05Lln6Csbo07kiC672M3G7dsalDBe2j+pOk3We2nzdyy5ptQYy/9gQiC8ZaHhb6u/5Kw==",
       "path": "avaloniaui.diagnosticssupport/2.2.3",
       "hashPath": "avaloniaui.diagnosticssupport.2.2.3.nupkg.sha512"
+    },
+    "BCrypt.Net-Next/4.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gwLD2KfCuwQesP17aVh4h6lpiMPEVt5Lbpndo0ej903hNUUTtyxt3ARdDjmuydBRTAUICc7OVKVbaOvc6SQYXA==",
+      "path": "bcrypt.net-next/4.2.0",
+      "hashPath": "bcrypt.net-next.4.2.0.nupkg.sha512"
     },
     "BouncyCastle.Cryptography/2.6.2": {
       "type": "package",

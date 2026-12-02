@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FootwearApp.UsersWindow"
+        Title="Користувачі" Width="850" Height="520">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *" Margin="15" RowSpacing="10">
+        <TextBlock Grid.Row="0" Text="Керування користувачами" FontSize="18" FontWeight="Bold"/>
+
+        <!-- Панель пошуку та фільтрації -->
+        <Border Grid.Row="1" BorderBrush="#B8DAFF" Background="#F4F9FF" BorderThickness="1" CornerRadius="6" Padding="10">
+            <WrapPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Пошук за логіном" FontSize="10" Foreground="Gray"/>
+                    <TextBox x:Name="SearchBox" Width="180" Height="28" TextChanged="OnFilterChanged"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Роль" FontSize="10" Foreground="Gray"/>
+                    <ComboBox x:Name="FilterRoleCombo" Width="140" Height="28" SelectionChanged="OnSelectionFilterChanged">
+                        <ComboBoxItem Content="Всі" Tag="all" IsSelected="True"/>
+                        <ComboBoxItem Content="user" Tag="user"/>
+                        <ComboBoxItem Content="admin" Tag="admin"/>
+                    </ComboBox>
+                </StackPanel>
+                <Button Content="Скинути" Click="OnResetFiltersClick" VerticalAlignment="Bottom" Height="28"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Панель редагування (тільки для адміністратора) -->
+        <StackPanel Grid.Row="2" x:Name="EditPanel" Orientation="Horizontal" Spacing="10">
+            <StackPanel Spacing="2">
+                <TextBlock Text="Логін" FontSize="10" Foreground="Gray"/>
+                <TextBox x:Name="LoginBox" Width="160" Height="30"/>
+            </StackPanel>
+
+            <StackPanel Spacing="2">
+                <TextBlock Text="Пароль (новий або для шифрування)" FontSize="10" Foreground="Gray"/>
+                <TextBox x:Name="PasswordBox" Width="190" Height="30" PasswordChar="•"/>
+            </StackPanel>
+
+            <StackPanel Spacing="2">
+                <TextBlock Text="Роль" FontSize="10" Foreground="Gray"/>
+                <ComboBox x:Name="RoleCombo" Width="120" Height="30" SelectedIndex="0">
+                    <ComboBoxItem Content="user"/>
+                    <ComboBoxItem Content="admin"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Spacing="2">
+                <TextBlock Text="Код запису" FontSize="10" Foreground="Gray"/>
+                <TextBox x:Name="UpdateIdBox" Width="90" Height="30" IsReadOnly="True"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Bottom">
+                <Button Content="Додати" Click="OnAddClick" Background="#D4EDDA"/>
+                <Button Content="Оновити" Click="OnUpdateClick" Background="#FFF3CD"/>
+                <Button Content="Видалити" Click="OnDeleteClick" Background="#F8D7DA"/>
+            </StackPanel>
+        </StackPanel>
+
+        <DataGrid Grid.Row="3" x:Name="MainDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionChanged="OnSelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{ReflectionBinding id}" Width="60"/>
+                <DataGridTextColumn Header="Логін" Binding="{ReflectionBinding login}" Width="160"/>
+                <DataGridTextColumn Header="Хеш пароля" Binding="{ReflectionBinding password}" Width="460"/>
+                <DataGridTextColumn Header="Роль" Binding="{ReflectionBinding role}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="FootwearApp.MainWindow"
-        Title="Footwear Catalog - Головне меню" Width="420" Height="620"
+        Title="Footwear Catalog - Головне меню" Width="420" Height="660"
         WindowStartupLocation="CenterScreen">
     <StackPanel Spacing="6" Margin="25" VerticalAlignment="Center">
         <TextBlock x:Name="UserInfoText" Text="Користувач: -" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
@@ -19,6 +19,7 @@
         </StackPanel>
 
         <Button Content="Перегляд каталогу (VIEW)" Click="OpenCatalogViewWin" HorizontalAlignment="Stretch" Background="#D4EDDA" FontWeight="Bold" Margin="0,6,0,0"/>
+        <Button x:Name="UsersMenuButton" Content="Керування користувачами" Click="OpenUsersWin" HorizontalAlignment="Stretch" Background="#FFF3CD" FontWeight="SemiBold"/>
         <Button Content="Вийти / Змінити користувача" Click="OnLogoutClick" HorizontalAlignment="Stretch" Background="#F8D7DA" Margin="0,12,0,0"/>
     </StackPanel>
 </Window>

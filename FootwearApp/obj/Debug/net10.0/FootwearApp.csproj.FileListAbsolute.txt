@@ -112,3 +112,4 @@
 /home/justin/RiderProjects/FootwearApp/FootwearApp/obj/Debug/net10.0/FootwearApp.pdb
 /home/justin/RiderProjects/FootwearApp/FootwearApp/obj/Debug/net10.0/FootwearApp.genruntimeconfig.cache
 /home/justin/RiderProjects/FootwearApp/FootwearApp/obj/Debug/net10.0/ref/FootwearApp.dll
+/home/justin/RiderProjects/FootwearApp/FootwearApp/bin/Debug/net10.0/BCrypt-Net-Next.dll

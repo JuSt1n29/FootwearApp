@@ -70,6 +70,10 @@
               "target": "Package",
               "version": "[2.2.3, )"
             },
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.2.0, )"
+            },
             "MySql.Data": {
               "target": "Package",
               "version": "[26.10.0, )"

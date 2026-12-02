@@ -21,17 +21,29 @@ namespace FootwearApp.Repositories
         {
             try
             {
-                string sql = $"SELECT id, login, password, role FROM users WHERE login = '{Esc(login)}' AND password = '{Esc(password)}' LIMIT 1;";
+                string sql = $"SELECT id, login, password, role FROM users WHERE login = '{Esc(login.Trim())}' LIMIT 1;";
                 using var reader = db.execSelect(sql);
                 if (reader != null && reader.Read())
                 {
-                    return new UserTable
+                    var user = new UserTable
                     {
                         id = reader.IsDBNull(0) ? 0 : Convert.ToInt32(reader.GetValue(0)),
                         login = reader.IsDBNull(1) ? "" : reader.GetValue(1).ToString() ?? "",
                         password = reader.IsDBNull(2) ? "" : reader.GetValue(2).ToString() ?? "",
                         role = reader.IsDBNull(3) ? "user" : reader.GetValue(3).ToString() ?? "user"
                     };
+
+                    try
+                    {
+                        if (BCrypt.Net.BCrypt.Verify(password, user.password))
+                            return user;
+                    }
+                    catch
+                    {
+                        // Резервная проверка для старых незашифрованных паролей до их обновления в админке
+                        if (user.password == password)
+                            return user;
+                    }
                 }
             }
             catch (Exception ex)
@@ -70,12 +82,22 @@ namespace FootwearApp.Repositories
 
         public bool Add(UserTable entity)
         {
-            return db.execSql($"INSERT INTO users (login, password, role) VALUES ('{Esc(entity.login)}', '{Esc(entity.password)}', '{Esc(entity.role)}');");
+            string hash = BCrypt.Net.BCrypt.HashPassword(entity.password, 12);
+            return db.execSql($"INSERT INTO users (login, password, role) VALUES ('{Esc(entity.login.Trim())}', '{Esc(hash)}', '{Esc(entity.role)}');");
         }
 
         public bool Update(UserTable entity)
         {
-            return db.execSql($"UPDATE users SET login = '{Esc(entity.login)}', password = '{Esc(entity.password)}', role = '{Esc(entity.role)}' WHERE id = {entity.id};");
+            if (!string.IsNullOrWhiteSpace(entity.password))
+            {
+                string hash = entity.password.StartsWith("$2")
+                    ? entity.password
+                    : BCrypt.Net.BCrypt.HashPassword(entity.password, 12);
+
+                return db.execSql($"UPDATE users SET login = '{Esc(entity.login.Trim())}', password = '{Esc(hash)}', role = '{Esc(entity.role)}' WHERE id = {entity.id};");
+            }
+
+            return db.execSql($"UPDATE users SET login = '{Esc(entity.login.Trim())}', role = '{Esc(entity.role)}' WHERE id = {entity.id};");
         }
 
         public bool Delete(UserTable entity)

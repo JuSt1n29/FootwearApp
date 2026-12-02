@@ -23,6 +23,9 @@ namespace FootwearApp
 
             // Гість може переглядати лише каталог — приховуємо довідники
             DictionariesPanel.IsVisible = !Session.IsGuest;
+
+            // Керування користувачами доступне тільки адміністратору
+            UsersMenuButton.IsVisible = Session.IsAdmin;
         }
 
         private void OpenCountryWin(object? sender, RoutedEventArgs e) => new CountryWindow().Show();
@@ -34,6 +37,12 @@ namespace FootwearApp
         private void OpenAudienceWin(object? sender, RoutedEventArgs e) => new AudienceWindow().Show();
         private void OpenBrandWin(object? sender, RoutedEventArgs e) => new BrandWindow().Show();
         private void OpenCatalogViewWin(object? sender, RoutedEventArgs e) => new FootwearCatalogWindow().Show();
+
+        private void OpenUsersWin(object? sender, RoutedEventArgs e)
+        {
+            if (!Session.IsAdmin) return;
+            new UsersWindow().Show();
+        }
 
         private void OnLogoutClick(object? sender, RoutedEventArgs e)
         {
