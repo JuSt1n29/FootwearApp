@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using FootwearApp.Views;
 
 namespace FootwearApp
 {
@@ -15,17 +16,15 @@ namespace FootwearApp
         {
             string roleLabel = Session.CurrentRole switch
             {
-                "admin" => "Адміністратор",
-                "user" => "Користувач",
+                "admin" => "Експерт / Адміністратор",
+                "user" => "Користувач ЕС",
                 _ => "Гість"
             };
             UserInfoText.Text = $"Ви увійшли як: {Session.CurrentUser?.login ?? "Гість"} ({roleLabel})";
 
-            // Гість може переглядати лише каталог — приховуємо довідники
             DictionariesPanel.IsVisible = !Session.IsGuest;
-
-            // Керування користувачами доступне тільки адміністратору
             UsersMenuButton.IsVisible = Session.IsAdmin;
+            KnowledgeBaseEditorBtn.IsVisible = Session.IsAdmin;
         }
 
         private void OpenCountryWin(object? sender, RoutedEventArgs e) => new CountryWindow().Show();
@@ -42,6 +41,14 @@ namespace FootwearApp
         {
             if (!Session.IsAdmin) return;
             new UsersWindow().Show();
+        }
+
+        private void OpenExpertSystemWin(object? sender, RoutedEventArgs e) => new ExpertSystemWindow().Show();
+
+        private void OpenKbEditorWin(object? sender, RoutedEventArgs e)
+        {
+            if (!Session.IsAdmin) return;
+            new KnowledgeBaseEditorWindow().Show();
         }
 
         private void OnLogoutClick(object? sender, RoutedEventArgs e)

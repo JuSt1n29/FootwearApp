@@ -1,10 +1,10 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="FootwearApp.MainWindow"
-        Title="Footwear Catalog - Головне меню" Width="420" Height="660"
+        Title="Інформаційна система та Експертна система" Width="440" Height="740"
         WindowStartupLocation="CenterScreen">
     <StackPanel Spacing="6" Margin="25" VerticalAlignment="Center">
-        <TextBlock x:Name="UserInfoText" Text="Користувач: -" FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="UserInfoText" Text="Користувач: -" FontSize="12" Opacity="0.75" HorizontalAlignment="Center"/>
         <TextBlock Text="Головне меню" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
         <StackPanel x:Name="DictionariesPanel" Spacing="6">
@@ -18,8 +18,19 @@
             <Button Content="Brand (Бренди)" Click="OpenBrandWin" HorizontalAlignment="Stretch"/>
         </StackPanel>
 
-        <Button Content="Перегляд каталогу (VIEW)" Click="OpenCatalogViewWin" HorizontalAlignment="Stretch" Background="#D4EDDA" FontWeight="Bold" Margin="0,6,0,0"/>
-        <Button x:Name="UsersMenuButton" Content="Керування користувачами" Click="OpenUsersWin" HorizontalAlignment="Stretch" Background="#FFF3CD" FontWeight="SemiBold"/>
-        <Button Content="Вийти / Змінити користувача" Click="OnLogoutClick" HorizontalAlignment="Stretch" Background="#F8D7DA" Margin="0,12,0,0"/>
+        <Button Content="Перегляд каталогу (VIEW)" Click="OpenCatalogViewWin" HorizontalAlignment="Stretch"
+                Background="#16A34A" Foreground="White" FontWeight="Bold" Margin="0,6,0,0"/>
+        <Button x:Name="UsersMenuButton" Content="Керування користувачами" Click="OpenUsersWin" HorizontalAlignment="Stretch"
+                Background="#4B5563" Foreground="White" FontWeight="SemiBold"/>
+
+        <!-- Модуль Експертної системи -->
+        <Separator Margin="0,6"/>
+        <Button Content="Експертна система (Підбір ПК)" Click="OpenExpertSystemWin" HorizontalAlignment="Stretch"
+                Background="#2563EB" Foreground="White" FontWeight="Bold"/>
+        <Button x:Name="KnowledgeBaseEditorBtn" Content="База знань (Режим Експерта)" Click="OpenKbEditorWin" HorizontalAlignment="Stretch"
+                Background="#D97706" Foreground="White" FontWeight="SemiBold"/>
+
+        <Button Content="Вийти / Змінити користувача" Click="OnLogoutClick" HorizontalAlignment="Stretch"
+                Background="#DC2626" Foreground="White" FontWeight="SemiBold" Margin="0,10,0,0"/>
     </StackPanel>
 </Window>

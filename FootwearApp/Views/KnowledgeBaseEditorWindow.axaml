@@ -1,0 +1,96 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FootwearApp.Views.KnowledgeBaseEditorWindow"
+        Title="Редактор бази знань (Режим Експерта)" Width="1060" Height="650"
+        WindowStartupLocation="CenterScreen">
+
+    <TabControl Margin="12">
+        
+        <TabItem Header="База фактів">
+            <Grid RowDefinitions="Auto, *" Margin="10" RowSpacing="12">
+                <Border Grid.Row="0" BorderBrush="#6B7280" BorderThickness="1" CornerRadius="6" Padding="12"
+                        Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                    <WrapPanel Orientation="Horizontal">
+                        <StackPanel Margin="0,0,10,5">
+                            <TextBlock Text="Код" FontSize="11" Opacity="0.75"/>
+                            <TextBox x:Name="FactIdBox" Width="60" Height="30" IsReadOnly="True"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,5">
+                            <TextBlock Text="Назва змінної (латиницею)" FontSize="11" Opacity="0.75"/>
+                            <TextBox x:Name="FactVarBox" Width="170" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,5">
+                            <TextBlock Text="Категорія питання" FontSize="11" Opacity="0.75"/>
+                            <TextBox x:Name="FactCatBox" Width="170" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,10,5">
+                            <TextBlock Text="Опис факту (для користувача)" FontSize="11" Opacity="0.75"/>
+                            <TextBox x:Name="FactDescBox" Width="310" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom" Margin="0,0,0,5">
+                            <Button Content="Додати" Click="OnAddFactClick" Background="#16A34A" Foreground="White" FontWeight="SemiBold"/>
+                            <Button Content="Оновити" Click="OnUpdateFactClick" Background="#D97706" Foreground="White" FontWeight="SemiBold"/>
+                            <Button Content="Видалити" Click="OnDeleteFactClick" Background="#DC2626" Foreground="White" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </WrapPanel>
+                </Border>
+
+                <DataGrid Grid.Row="1" x:Name="FactsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="All" SelectionMode="Single" SelectionChanged="OnFactSelected">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="№" Binding="{ReflectionBinding id}" Width="55"/>
+                        <DataGridTextColumn Header="Змінна" Binding="{ReflectionBinding var_name}" Width="180"/>
+                        <DataGridTextColumn Header="Категорія" Binding="{ReflectionBinding category}" Width="190"/>
+                        <DataGridTextColumn Header="Опис факту" Binding="{ReflectionBinding description}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        
+        <TabItem Header="База логічних правил">
+            <Grid RowDefinitions="Auto, *" Margin="10" RowSpacing="12">
+                <Border Grid.Row="0" BorderBrush="#6B7280" BorderThickness="1" CornerRadius="6" Padding="12"
+                        Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                    <StackPanel Spacing="8">
+                        <WrapPanel Orientation="Horizontal">
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="Код" FontSize="11" Opacity="0.75"/>
+                                <TextBox x:Name="RuleIdBox" Width="60" Height="30" IsReadOnly="True"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="Умова ЯКЩО (напр.: purpose_games AND ram_16)" FontSize="11" Opacity="0.75"/>
+                                <TextBox x:Name="RuleCondBox" Width="460" Height="30"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="Пріоритет (1-3)" FontSize="11" Opacity="0.75"/>
+                                <TextBox x:Name="RulePriorityBox" Width="95" Height="30" Text="1"/>
+                            </StackPanel>
+                        </WrapPanel>
+                        <WrapPanel Orientation="Horizontal">
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="Висновок / Рекомендація ТО" FontSize="11" Opacity="0.75"/>
+                                <TextBox x:Name="RuleConcBox" Width="620" Height="30"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                                <Button Content="Додати правило" Click="OnAddRuleClick" Background="#16A34A" Foreground="White" FontWeight="SemiBold"/>
+                                <Button Content="Оновити" Click="OnUpdateRuleClick" Background="#D97706" Foreground="White" FontWeight="SemiBold"/>
+                                <Button Content="Видалити" Click="OnDeleteRuleClick" Background="#DC2626" Foreground="White" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <DataGrid Grid.Row="1" x:Name="RulesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="All" SelectionMode="Single" SelectionChanged="OnRuleSelected">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="№" Binding="{ReflectionBinding id}" Width="55"/>
+                        <DataGridTextColumn Header="Умова (IF)" Binding="{ReflectionBinding condition_expr}" Width="330"/>
+                        <DataGridTextColumn Header="Висновок (THEN)" Binding="{ReflectionBinding conclusion}" Width="*"/>
+                        <DataGridTextColumn Header="Пріоритет" Binding="{ReflectionBinding priority}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>

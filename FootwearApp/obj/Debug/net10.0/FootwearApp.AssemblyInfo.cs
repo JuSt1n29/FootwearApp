@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FootwearApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61d1f3dfb9d268c401be296a461fcfff40026be6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5cc04123a83b93c719958ec43c0e722036f70439")]
 [assembly: System.Reflection.AssemblyProductAttribute("FootwearApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FootwearApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

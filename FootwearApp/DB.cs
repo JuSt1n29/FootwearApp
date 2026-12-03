@@ -6,59 +6,48 @@ namespace FootwearApp
 {
     public class DB
     {
-        MySqlConnection conn;
-        MySqlCommand cmd;
-        string connectionString = "Server=localhost;Database=footwear_catalog;Uid=root;Pwd=root;";
+        private readonly string connectionString = "Server=localhost;Database=footwear_catalog;Uid=root;Pwd=root;";
+        private static DB? instance = null;
 
-        private static DB instance = null;
-
-        private DB()
-        {
-            conn = new MySqlConnection(connectionString);
-            cmd = conn.CreateCommand();
-        }
+        private DB() { }
 
         public static DB getInstance()
         {
-            if (instance == null)
-            {
-                instance = new DB();
-            }
+            instance ??= new DB();
             return instance;
         }
 
-        public bool execSql(string cmdtext) 
+        public bool execSql(string cmdtext)
         {
             try
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
+                using var conn = new MySqlConnection(connectionString);
                 conn.Open();
-                cmd.CommandText = cmdtext;
+                using var cmd = new MySqlCommand(cmdtext, conn);
                 cmd.ExecuteNonQuery();
-                conn.Close();
                 return true;
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
-                if (conn.State == ConnectionState.Open) conn.Close();
+                Console.WriteLine("SQL Error: " + ex.Message);
                 return false;
             }
         }
 
         public MySqlDataReader? execSelect(string cmdtext)
         {
+            MySqlConnection? conn = null;
             try
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
+                conn = new MySqlConnection(connectionString);
                 conn.Open();
-                cmd.CommandText = cmdtext;
+                var cmd = new MySqlCommand(cmdtext, conn);
                 return cmd.ExecuteReader(CommandBehavior.CloseConnection);
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
-                if (conn.State == ConnectionState.Open) conn.Close();
+                Console.WriteLine("Select Error: " + ex.Message);
+                conn?.Dispose();
                 return null;
             }
         }
@@ -67,17 +56,14 @@ namespace FootwearApp
         {
             try
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
+                using var conn = new MySqlConnection(connectionString);
                 conn.Open();
-                cmd.CommandText = cmdtext;
-                var result = cmd.ExecuteScalar();
-                conn.Close();
-                return result;
+                using var cmd = new MySqlCommand(cmdtext, conn);
+                return cmd.ExecuteScalar();
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
-                if (conn.State == ConnectionState.Open) conn.Close();
+                Console.WriteLine("Scalar Error: " + ex.Message);
                 return null;
             }
         }

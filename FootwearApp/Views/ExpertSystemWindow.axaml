@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FootwearApp.Views.ExpertSystemWindow"
+        Title="Експертна система (Підбір комп'ютера)" Width="980" Height="640"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto, *, Auto" ColumnDefinitions="1.1*, 1*" Margin="15" RowSpacing="12" ColumnSpacing="15">
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                   Text="Інтелектуальна система вибору комп'ютера"
+                   FontSize="18" FontWeight="Bold"/>
+
+        
+        <Border Grid.Row="1" Grid.Column="0"
+                BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="8" Padding="12"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+            <ScrollViewer>
+                <StackPanel x:Name="QuestionsHost" Spacing="10"/>
+            </ScrollViewer>
+        </Border>
+
+        
+        <Border Grid.Row="1" Grid.Column="1"
+                BorderBrush="#6B7280" BorderThickness="1.5" CornerRadius="8" Padding="14"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+            <ScrollViewer>
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Результати аналізу та рекомендації:"
+                               FontWeight="Bold" FontSize="15" Foreground="#3B82F6"/>
+                    <Separator/>
+                    <TextBlock x:Name="ResultsText" TextWrapping="Wrap"
+                               Text="Оберіть відповідні характеристики ліворуч та натисніть «Отримати рекомендацію»."
+                               FontSize="13.5" LineHeight="21"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+            <Button Content="Очистити вибір" Click="OnClearClick"
+                    Height="36" Padding="16,0"
+                    Background="#4B5563" Foreground="White" FontWeight="SemiBold"/>
+            <Button Content="Отримати рекомендацію" Click="OnAnalyzeClick"
+                    Height="36" Padding="20,0"
+                    Background="#16A34A" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+    </Grid>
+</Window>
